@@ -15,6 +15,7 @@ import { cn } from '../lib/utils';
 
 const CREST_LOGO = 'https://storage.googleapis.com/dala-prod-public-storage/generated-images/f8dd7bf2-0110-4217-a7f1-3a1567be4e68/school-crest-logo-77acb150-1778426402208.webp';
 const PORTAL_BG = 'https://storage.googleapis.com/dala-prod-public-storage/generated-images/f8dd7bf2-0110-4217-a7f1-3a1567be4e68/school-dashboard-bg-00485f0d-1778426402122.webp';
+const SCHOOL_ILLUSTRATION = 'https://storage.googleapis.com/dala-prod-public-storage/generated-images/f8dd7bf2-0110-4217-a7f1-3a1567be4e68/school-illustration-7d48372f-1778426402122.webp';
 const SCHOOL_LOGO = 'https://storage.googleapis.com/dala-prod-public-storage/generated-images/f8dd7bf2-0110-4217-a7f1-3a1567be4e68/school-logo-0cc14b43-1778426942723.webp';
 
 interface AuthProps {
@@ -79,89 +80,36 @@ export const LoginPage: React.FC<AuthProps> = ({ onLogin, onSchoolSelect, school
   };
 
   return (
-    <main className="login-page">
-      <section
-        className="login-hero"
-        style={{ backgroundImage: `linear-gradient(180deg, rgba(9, 20, 40, .12), rgba(9, 20, 40, .92)), url("${PORTAL_BG}")` }}
-        aria-label="Education management portal"
-      >
-        <div className="login-hero-top">
-          <img src={SCHOOL_LOGO} alt="" className="login-brand-mark" />
-          <span className="login-brand-name">EduCMS</span>
-        </div>
-        <div className="login-hero-copy">
-          <span className="login-eyebrow"><span /> THE SCHOOL MANAGEMENT PLATFORM</span>
-          <h1>A better way to<br />move education forward.</h1>
-          <p>One thoughtful space for the people, progress, and possibilities that make your school extraordinary.</p>
-        </div>
-        <div className="login-hero-footer">
-          <span>Built for schools. Designed for people.</span>
-        </div>
-      </section>
-      <section className="login-main">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, ease: 'easeOut' }}
-          className="login-card-new"
-        >
-          <div className="login-mobile-brand">
-            <img src={SCHOOL_LOGO} alt="" />
-            <span>EduCMS</span>
+    <div className="login-page">
+      <div className="left-side">
+        <motion.div initial={{ opacity: 0, x: -50 }} animate={{ opacity: 1, x: 0 }} className="max-w-md">
+          <img src={SCHOOL_ILLUSTRATION} alt="School" className="w-full max-w-[350px] mx-auto mb-10 drop-shadow-2xl" />
+          <h1 className="text-5xl font-bold mb-4 tracking-tight text-white">Welcome Back</h1>
+          <p className="text-xl opacity-90 font-medium text-white">Manage your school efficiently and securely.</p>
+        </motion.div>
+      </div>
+      <div className="right-side">
+        <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="login-card-new">
+          <div className="text-center mb-8">
+            <img src={SCHOOL_LOGO} alt="Logo" className="h-20 mx-auto mb-4" />
+            <h2 className="text-3xl font-bold text-[#0F172A]">Sign In</h2>
           </div>
-          <div className="login-heading">
-            <span className="login-eyebrow login-eyebrow-light">WELCOME BACK</span>
-            <h2>Sign in to your account</h2>
-            <p>Enter your school credentials to continue.</p>
-          </div>
-          <form onSubmit={handleLogin} className="login-form">
-            <div className="login-field">
-              <Label htmlFor="username">Email or school name</Label>
-              <Input
-                id="username"
-                type="text"
-                autoComplete="username"
-                placeholder="name@school.edu"
-                value={username}
-                onChange={e => setUsername(e.target.value)}
-                required
-              />
+          <form onSubmit={handleLogin} className="space-y-6">
+            <div className="space-y-2">
+              <Label htmlFor="username">Username or School Name</Label>
+              <Input id="username" placeholder="Name or email" value={username} onChange={e => setUsername(e.target.value)} required />
             </div>
-            <div className="login-field">
-              <Label htmlFor="password">Password or school code</Label>
-              <div className="login-password-input">
-                <Input
-                  id="password"
-                  type={showPassword ? 'text' : 'password'}
-                  autoComplete="current-password"
-                  placeholder="Enter your password"
-                  value={password}
-                  onChange={e => setPassword(e.target.value)}
-                  required
-                />
-                <button
-                  type="button"
-                  className="login-password-toggle"
-                  onClick={() => setShowPassword(visible => !visible)}
-                  aria-label={showPassword ? 'Hide password' : 'Show password'}
-                  aria-pressed={showPassword}
-                >
-                  {showPassword ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}
-                </button>
-              </div>
+            <div className="space-y-2">
+              <Label htmlFor="password">Password or School Code</Label>
+              <Input id="password" type={showPassword ? 'text' : 'password'} value={password} onChange={e => setPassword(e.target.value)} required />
             </div>
-            <Button type="submit" className="login-submit" disabled={isSubmitting}>
-              {isSubmitting ? <><Loader2 className="w-5 h-5 animate-spin" /> Signing in...</> : <>Sign in <ArrowRight aria-hidden="true" /></>}
+            <Button type="submit" className="w-full h-12 bg-blue-600 font-bold text-white shadow-lg" disabled={isSubmitting}>
+              {isSubmitting ? <Loader2 className="w-5 h-5 animate-spin" /> : 'Login'}
             </Button>
           </form>
-          <div className="login-security-note">
-            <ShieldCheck aria-hidden="true" />
-            <span>For school staff and administrators.</span>
-          </div>
         </motion.div>
-        <footer className="login-copyright">© {new Date().getFullYear()} EduCMS <span>·</span> School management, made simple.</footer>
-      </section>
-    </main>
+      </div>
+    </div>
   );
 };
 
